@@ -721,7 +721,7 @@ text_sensor:
       sorting_weight: 7
 
 # ------------------------------------------------------------
-#  DHT11 (thermostat)
+#  Room sensors: SHTC3 (thermostat) + DHT11 (comparison)
 # ------------------------------------------------------------
 sensor:
   - platform: template
@@ -736,13 +736,15 @@ sensor:
       sorting_group_id: grp_info
       sorting_weight: 6
 
-  - platform: dht
-    model: DHT11
-    pin: GPIO4
+  # SHTC3 on the shared I2C bus (0x70): the thermostat's room sensor.
+  # Keeps the ids room_temp / room_hum, so control logic, OLED and web page use it.
+  - platform: shtcx
+    address: 0x70
     temperature:
       name: "Temperature"
       id: room_temp
       icon: "mdi:thermometer"
+      accuracy_decimals: 1
       web_server:
         sorting_group_id: grp_info
         sorting_weight: 1
@@ -750,9 +752,30 @@ sensor:
       name: "Humidity"
       id: room_hum
       icon: "mdi:water-percent"
+      accuracy_decimals: 0
       web_server:
         sorting_group_id: grp_info
         sorting_weight: 2
+    update_interval: 30s
+
+  # DHT11, kept for comparison while the SHTC3 is being verified; remove later.
+  - platform: dht
+    model: DHT11
+    pin: GPIO4
+    temperature:
+      name: "DHT11 Temperature"
+      id: dht_temp
+      icon: "mdi:thermometer"
+      web_server:
+        sorting_group_id: grp_info
+        sorting_weight: 8
+    humidity:
+      name: "DHT11 Humidity"
+      id: dht_hum
+      icon: "mdi:water-percent"
+      web_server:
+        sorting_group_id: grp_info
+        sorting_weight: 9
     update_interval: 30s
 
 # ------------------------------------------------------------
