@@ -13,11 +13,46 @@ fan mode), never by changing the setpoint.
 
 | Part | Connection | Notes |
 |---|---|---|
-| ESP32 dev board (Elegoo starter kit, CP2102 USB-UART) | USB to the Mac | chip rev 3.1, 4 MB flash |
-| IR LED transmitter | `GPIO25` | sends NEC codes to the AC (address `0xFF1F`) |
+| ESP32 WROOM-32 dev board (ESP32-D0WD-V3, CP2102 USB-UART) | USB | chip rev 3.1, 4 MB flash; `variant: esp32` (`board: esp32dev`) |
+| IR LED KY-005 + PN2222 NPN driver | `GPIO25` | sends NEC codes to the AC (address `0xFF1F`); see wiring below |
 | Temperature sensor | DHT11 on `GPIO4` | **being replaced by an SHTC3** on I2C (see Roadmap) |
-| SH1106 128x64 OLED | I2C: SDA `GPIO21`, SCL `GPIO22` | shows target, actual temperature and state |
+| SH1106 1.3" 128x64 OLED | I2C: SDA `GPIO21`, SCL `GPIO22` | address `0x3C`; shows target, actual temperature and state |
 | IR receiver KY-022 (optional) | `GPIO23` | only needed to capture new IR codes; disabled in the config |
+
+The AC is a portable **De'Longhi EX93**.
+
+### Wiring
+
+```
+IR transmitter (a transistor gives the LED more current, so more range than a GPIO alone):
+
+   5V ── 10 Ω ── IR LED (anode → cathode) ── C ┐
+                                               PN2222 (NPN)
+   GPIO25 ── 1 kΩ ─────────────────────────── B ┤
+                                               E ┘── GND
+
+I2C bus (shared):            DHT11 (until replaced):
+   3V3    ── OLED VCC           3V3    ── VCC
+   GND    ── OLED GND           GND    ── GND
+   GPIO21 ── OLED SDA           GPIO4  ── DATA
+   GPIO22 ── OLED SCL
+```
+
+**Power:** use 5 V from USB. A 9 V PP3 battery caused brownouts (resets); a 6×AA
+battery holder works.
+
+### ESPHome notes
+
+- **SH1106 vs SSD1306:** the 1.3" display is an SH1106. Use `model: "SH1106 128x64"`
+  with `offset_x: 4`, or the image is shifted.
+- **web_server v3 groups:** set `sorting_group_id` and `sorting_weight` inside a
+  nested `web_server:` block on each entity. The flat `web_server_sorting_weight:`
+  key is invalid.
+- **Selects:** read them with `.current_option()`. `.state` was removed in 2026.7.0.
+- **`remote_receiver`:** use `buffer_size: 2kb`; `memory_blocks` is invalid on this chip.
+- **An unconnected `remote_receiver` pin picks up noise** and floods the log with
+  "Buffer overflow" warnings, so keep that block commented out when the receiver isn't
+  connected.
 
 ## Files
 
