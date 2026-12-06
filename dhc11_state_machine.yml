@@ -756,37 +756,39 @@ sensor:
     update_interval: 30s
 
 # ------------------------------------------------------------
-#  OLED display: target vs actual + state
+#  OLED display: DISABLED - the SH1106 is physically disconnected.
+#  To re-enable: reconnect it (SDA GPIO21, SCL GPIO22, 3V3, GND)
+#  and uncomment the font: and display: blocks below.
 # ------------------------------------------------------------
-font:
-  - file: "gfonts://Roboto"
-    id: f_small
-    size: 12
-  - file: "gfonts://Roboto"
-    id: f_big
-    size: 24
-
-display:
-  - platform: ssd1306_i2c
-    model: "SH1106 128x64"
-    address: 0x3C
-    offset_x: 4
-    update_interval: 10s
-    lambda: |-
-      it.fill(COLOR_OFF);
-      const char* mode_names[] = {"COLD", "DRY", "FAN"};
-      it.printf(0, 0, id(f_small), "Target %s  Set %.0f",
-                id(target_temp_sel).current_option().c_str(),
-                id(believed_setpoint));
-      if (id(room_temp).has_state()) {
-        it.printf(0, 18, id(f_big), "%.1f C", id(room_temp).state);
-      } else {
-        it.printf(0, 18, id(f_big), "-- C");
-      }
-      it.printf(0, 50, id(f_small), "AC:%s %s %s",
-                id(believed_on) ? "ON" : "OFF",
-                mode_names[id(believed_mode)],
-                id(auto_enabled).state ? "[auto]" : "");
+# font:
+#   - file: "gfonts://Roboto"
+#     id: f_small
+#     size: 12
+#   - file: "gfonts://Roboto"
+#     id: f_big
+#     size: 24
+#
+# display:
+#   - platform: ssd1306_i2c
+#     model: "SH1106 128x64"
+#     address: 0x3C
+#     offset_x: 4
+#     update_interval: 10s
+#     lambda: |-
+#       it.fill(COLOR_OFF);
+#       const char* mode_names[] = {"COLD", "DRY", "FAN"};
+#       it.printf(0, 0, id(f_small), "Target %s  Set %.0f",
+#                 id(target_temp_sel).current_option().c_str(),
+#                 id(believed_setpoint));
+#       if (id(room_temp).has_state()) {
+#         it.printf(0, 18, id(f_big), "%.1f C", id(room_temp).state);
+#       } else {
+#         it.printf(0, 18, id(f_big), "-- C");
+#       }
+#       it.printf(0, 50, id(f_small), "AC:%s %s %s",
+#                 id(believed_on) ? "ON" : "OFF",
+#                 mode_names[id(believed_mode)],
+#                 id(auto_enabled).state ? "[auto]" : "");
 
 # ------------------------------------------------------------
 #  Helper scripts for mode navigation
