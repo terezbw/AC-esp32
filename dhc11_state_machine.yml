@@ -768,14 +768,13 @@ font:
 
 display:
   - platform: ssd1306_i2c
-    model: "SH1106 128x64"
+    model: "SSD1306 128x64"   # 0.96" yellow/blue module (NOT the 1.3" SH1106)
     address: 0x3C
-    offset_x: 2          # SH1106 has 132 columns; 2 centres the 128 visible ones (4 left a garbage strip on the left)
     update_interval: 10s
     lambda: |-
       it.fill(COLOR_OFF);
       const char* mode_names[] = {"COLD", "DRY", "FAN"};
-      it.printf(0, 2, id(f_small), "Target %s  Set %.0f",
+      it.printf(0, 0, id(f_small), "Target %s  Set %.0f",
                 id(target_temp_sel).current_option().c_str(),
                 id(believed_setpoint));
       if (id(room_temp).has_state()) {
