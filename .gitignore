@@ -1,7 +1,10 @@
 secrets.yaml
 .esphome/
 __pycache__/
+# joe editor: backups, crash dumps, lock files
 *~
+DEADJOE
+.#*
 .device-builder*
 .receiver_peers.json
 .offloader_pairings.json
