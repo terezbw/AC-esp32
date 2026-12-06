@@ -25,7 +25,6 @@ fan mode), never by changing the setpoint.
 |---|---|
 | `dhc11_state_machine.yml` | **The current config**: install this one |
 | `components/ac_page/` | Custom C++ component: the AC remote web page on port 8080 |
-| `dhc11_prev.yml`, `dhc11_state_mashine.yml`, `esp32-elegoo-startkit.yaml` | Older versions, kept for reference |
 | `secrets.yaml` | Wi-Fi, passwords, API key. **Not in git**; you create it yourself (see below) |
 
 ## How it works
@@ -159,4 +158,3 @@ repository.
 ## Roadmap
 
 - [ ] Replace the DHT11 with an **SHTC3** (I2C, same bus as the OLED, no new pins)
-- [ ] Remove the old config files once the current one has been running stably
