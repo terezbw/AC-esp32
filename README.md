@@ -16,7 +16,7 @@ fan mode), never by changing the setpoint.
 | ESP32 WROOM-32 dev board (ESP32-D0WD-V3, CP2102 USB-UART) | USB | chip rev 3.1, 4 MB flash; `variant: esp32` (`board: esp32dev`) |
 | IR LED KY-005 + PN2222 NPN driver | `GPIO25` | sends NEC codes to the AC (address `0xFF1F`); see wiring below |
 | Temperature sensor | DHT11 on `GPIO4` | **being replaced by an SHTC3** on I2C (see Roadmap) |
-| SH1106 1.3" 128x64 OLED | I2C: SDA `GPIO21`, SCL `GPIO22` | address `0x3C`; shows target, actual temperature and state |
+| SSD1306 0.96" 128x64 OLED (yellow/blue) | I2C: SDA `GPIO21`, SCL `GPIO22` | address `0x3C`; shows target, actual temperature and state |
 | IR receiver KY-022 (optional) | `GPIO23` | only needed to capture new IR codes; disabled in the config |
 
 The AC is a portable **De'Longhi EX93**.
@@ -43,8 +43,10 @@ battery holder works.
 
 ### ESPHome notes
 
-- **SH1106 vs SSD1306:** the 1.3" display is an SH1106. Use `model: "SH1106 128x64"`
-  with `offset_x: 4`, or the image is shifted.
+- **SSD1306 vs SH1106:** the kit's 0.96" yellow/blue OLED is an **SSD1306**: use
+  `model: "SSD1306 128x64"` with no `offset_x`. With the SH1106 driver, the image
+  shows a garbage strip on the left and broken text. Only real 1.3" SH1106 modules
+  (132 columns) need the SH1106 driver and `offset_x: 2`.
 - **web_server v3 groups:** set `sorting_group_id` and `sorting_weight` inside a
   nested `web_server:` block on each entity. The flat `web_server_sorting_weight:`
   key is invalid.
